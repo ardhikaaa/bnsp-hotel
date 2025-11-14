@@ -352,11 +352,11 @@
             const duration = Math.max(0, Number(inputDurasi.value || 0));
             const breakfast = chkBreakfast.checked;
 
-            let total = price * duration;
+            let initialtotal = price * duration;
             const breakfastCost = breakfast ? (80000 * duration) : 0; // breakfast per hari
-            total += breakfastCost;
-            if (duration > 3) {
-                total = total - (total * 0.10); // diskon 10% setelah tambah breakfast (sesuai controller)
+            total = initialtotal + breakfastCost;
+            if (duration >= 3) {
+                total = total - (initialtotal * 0.10); // diskon 10% setelah tambah breakfast (sesuai controller)
             }
 
             totalDisplay.value = formatRupiah(total);

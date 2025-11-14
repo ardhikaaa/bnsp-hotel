@@ -5,7 +5,6 @@ use App\Http\Controllers\ProdukController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/produk');
-
 Route::resource('produk', ProdukController::class);
 
 Route::get('/about', function () {
